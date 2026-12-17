@@ -2,7 +2,6 @@
 
 > Baseado no repositório original de Ricardo Kléber: https://gitlab.ifrncn.com.br/ricardokleber/rk-artex-docker
 
-#### ATENÇÃO!!!
 <img width="800" height="373" alt="image" src="https://github.com/user-attachments/assets/b9d0b296-a0fd-4432-9cfa-71e8e6d651f8" />
 
 
