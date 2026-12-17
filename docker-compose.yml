@@ -1,0 +1,70 @@
+services:
+  artex_db:
+    image: postgres:16-alpine
+    container_name: artex_db
+    hostname: artex_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-artex}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}
+      POSTGRES_DB: ${POSTGRES_DB:-artex}
+    networks:
+      - pentest_lab_net
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: "1.0"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  artex:
+    image: ricardokleber/rk-artex:latest
+    container_name: artex
+    hostname: artex
+    restart: unless-stopped
+    stop_grace_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    shm_size: "1gb"
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    depends_on:
+      artex_db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      ARTEX_PG_DSN: postgres://${POSTGRES_USER:-artex}:${POSTGRES_PASSWORD}@artex_db:5432/${POSTGRES_DB:-artex}?sslmode=disable
+      NORMA_RIPGREP_NO_INSTALL: "1"
+    ports:
+      - "0.0.0.0:10000:8787"
+    networks:
+      - pentest_lab_net
+    mem_limit: 4g
+    memswap_limit: 4g
+    cpus: "2.0"
+
+  alvo01:
+    image: ricardokleber/rk-alvo01:latest
+    container_name: alvo01
+    hostname: alvo01
+    restart: unless-stopped
+    networks:
+      - pentest_lab_net
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: "0.5"
+    tty: true
+    stdin_open: true
+
+networks:
+  pentest_lab_net:
+    driver: bridge
+    internal: false
+
+volumes:
+  artex_pgdata:
+  artex_data:
+  artex_key:
