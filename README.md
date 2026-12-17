@@ -3,6 +3,8 @@
 > Baseado no repositório original de Ricardo Kléber: https://gitlab.ifrncn.com.br/ricardokleber/rk-artex-docker
 
 #### ATENÇÃO!!!
+<img width="800" height="373" alt="image" src="https://github.com/user-attachments/assets/b9d0b296-a0fd-4432-9cfa-71e8e6d651f8" />
+
 
 Para esta prática utilizaremos 03 (três) contêineres, sendo um 'artex' (com o orquestrador Artex), outro com um banco de dados Postgresql (obrigatório para uso pelo Artex) e um 'alvo' com 01 (um) serviço vulnerável a ser explorado para 'defacement' da página principal.
 
