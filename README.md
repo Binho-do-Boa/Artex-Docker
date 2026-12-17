@@ -46,3 +46,28 @@ exit
 ```
 docker compose down -v
 ```
+
+---
+
+### Configuração da API de I.A. (Agentes Autônomos)
+
+Para usar o pentest com agentes autônomos, o Artex precisa de uma API de I.A. Exemplo usando a **Deepseek** (API paga):
+
+1. Crie uma conta e gere a sua chave de API em: https://platform.deepseek.com
+2. No arquivo `.env`, preencha os valores:
+
+```
+DEEPSEEK_API_KEY=coloque_sua_chave_aqui
+DEEPSEEK_API_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-flash
+```
+
+3. Na interface do Artex (`http://localhost:10000`), configure:
+
+| Campo       | Valor                      |
+|-------------|----------------------------|
+| URL da API  | `https://api.deepseek.com` |
+| Modelo      | `deepseek-flash`           |
+| API Key     | *(a chave gerada acima)*   |
+
+> **Atenção:** a chave de API é pessoal e paga. Nunca a envie para o repositório — mantenha-a apenas no seu `.env` local.
